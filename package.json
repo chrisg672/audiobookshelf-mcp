@@ -44,8 +44,8 @@
     "test:coverage": "vitest run --coverage",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build",
-    "assets": "svg-asset-set",
-    "assets:check": "svg-asset-set --check"
+    "assets": "npm ci --prefix tools/assets --no-audit --no-fund && tools/assets/node_modules/.bin/svg-asset-set",
+    "assets:check": "npm ci --prefix tools/assets --no-audit --no-fund && tools/assets/node_modules/.bin/svg-asset-set --check"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.0.0",
@@ -58,12 +58,11 @@
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.0.0",
     "@types/node": "^26.2.0",
-    "@vitest/coverage-v8": "5.1.1",
+    "@vitest/coverage-v8": "5.1.2",
     "fast-check": "^4.9.0",
     "mcp-integration-harness": "^0.4.0",
     "oxlint": "^1.80.0",
     "prettier": "^3.9.6",
-    "svg-asset-set": "https://github.com/ni-c/svg-asset-set/releases/download/v0.3.0/svg-asset-set-0.3.0.tgz",
     "typescript": "^7.0.2",
     "vitest": "^5.0.0"
   }
